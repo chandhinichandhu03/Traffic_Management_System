@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Status - Zero Violation Point</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(6, 182, 212, 0.1);
+            border-left: 4px solid #06b6d4;
+            border-radius: 10px;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .info {
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .url {
+            display: inline-block;
+            background: rgba(6, 182, 212, 0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: #06b6d4;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: all 0.3s;
+        }
+
+        .url:hover {
+            background: rgba(6, 182, 212, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .features {
+            margin-top: 30px;
+        }
+
+        .feature {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            border-left: 3px solid #06b6d4;
+        }
+
+        .feature h3 {
+            color: #06b6d4;
+            margin-bottom: 5px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #06b6d4;
+            color: #0f172a;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #0891b2;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>✅ Project is Working!</h1>
+        <p style="color: #94a3b8; margin-bottom: 20px;">Zero Violation Point - AI Traffic Management System</p>
+
+        <div class="status">
+            <div class="status-dot"></div>
+            <strong>Server Status: ONLINE</strong>
+        </div>
+
+        <div class="info">
+            <p><strong>Your application is running successfully at:</strong></p>
+            <a href="http://localhost:5173/" class="url" target="_blank">http://localhost:5173/</a>
+
+            <p style="margin-top: 20px; color: #94a3b8;">
+                Click the link above or copy it to your browser to access the full application.
+            </p>
+        </div>
+
+        <div class="features">
+            <h2 style="margin-bottom: 15px;">✨ Available Features:</h2>
+
+            <div class="feature">
+                <h3>📸 Image Upload & AI Detection</h3>
+                <p>Upload vehicle images to detect helmet and seatbelt violations</p>
+            </div>
+
+            <div class="feature">
+                <h3>📄 Tamil Nadu Challan Generation</h3>
+                <p>Generate and download official-looking TN RTO challans</p>
+            </div>
+
+            <div class="feature">
+                <h3>📊 Analytics Dashboard</h3>
+                <p>View detailed charts and violation trends</p>
+            </div>
+
+            <div class="feature">
+                <h3>🚨 Emergency Response Center</h3>
+                <p>Quick access to emergency services and alerts</p>
+            </div>
+
+            <div class="feature">
+                <h3>📋 Challan Management</h3>
+                <p>Search, filter, and manage all traffic violations</p>
+            </div>
+        </div>
+
+        <a href="http://localhost:5173/" class="btn" target="_blank">Open Application →</a>
+
+        <p
+            style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: #64748b; font-size: 0.9em;">
+            💡 <strong>Tip:</strong> Use the navigation menu (Dashboard, Analytics, Challans, Emergency) to explore all
+            features.
+        </p>
+    </div>
+</body>
+
+</html>

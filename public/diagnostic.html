@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic - Zero Violation Point</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .status {
+            padding: 20px;
+            background: #1e293b;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .success {
+            border-left: 4px solid #10b981;
+        }
+
+        .error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .warning {
+            border-left: 4px solid #f59e0b;
+        }
+
+        button {
+            background: #06b6d4;
+            color: #0f172a;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+
+        button:hover {
+            background: #0891b2;
+        }
+
+        #console {
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .log {
+            color: #10b981;
+        }
+
+        .error-log {
+            color: #ef4444;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔍 Zero Violation Point - Diagnostic Page</h1>
+
+    <div class="status success">
+        <h3>✅ Server Status: RUNNING</h3>
+        <p>Vite development server is active at <strong>http://localhost:5173/</strong></p>
+    </div>
+
+    <div class="status warning">
+        <h3>⚠️ Troubleshooting Blank Page</h3>
+        <p>If you're seeing a blank page, follow these steps:</p>
+    </div>
+
+    <h2>Quick Fixes:</h2>
+
+    <button onclick="window.location.href='http://localhost:5173/'">1. Open Main App</button>
+    <button onclick="location.reload()">2. Refresh This Page</button>
+    <button onclick="clearCache()">3. Clear Browser Cache</button>
+    <button onclick="checkConsole()">4. Check Console</button>
+
+    <h2>Browser Console Output:</h2>
+    <div id="console"></div>
+
+    <h2>Manual Steps:</h2>
+    <ol style="line-height: 2;">
+        <li>Press <kbd>F12</kbd> to open Developer Tools</li>
+        <li>Go to the <strong>Console</strong> tab</li>
+        <li>Look for any red error messages</li>
+        <li>Navigate to <a href="http://localhost:5173/" style="color: #06b6d4;">http://localhost:5173/</a></li>
+        <li>If you see errors, take a screenshot and check them</li>
+    </ol>
+
+    <h2>Common Issues:</h2>
+    <div class="status">
+        <h4>Issue: Blank white/black page</h4>
+        <p><strong>Solution:</strong> Check browser console for JavaScript errors (F12)</p>
+    </div>
+
+    <div class="status">
+        <h4>Issue: "Cannot GET /"</h4>
+        <p><strong>Solution:</strong> Server not running. Run <code>npm run dev</code></p>
+    </div>
+
+    <div class="status">
+        <h4>Issue: Components not loading</h4>
+        <p><strong>Solution:</strong> Missing dependencies. Run <code>npm install</code></p>
+    </div>
+
+    <script>
+        const consoleDiv = document.getElementById('console');
+
+        // Capture console logs
+        const originalLog = console.log;
+        const originalError = console.error;
+
+        console.log = function (...args) {
+            consoleDiv.innerHTML += `<div class="log">[LOG] ${args.join(' ')}</div>`;
+            originalLog.apply(console, args);
+        };
+
+        console.error = function (...args) {
+            consoleDiv.innerHTML += `<div class="error-log">[ERROR] ${args.join(' ')}</div>`;
+            originalError.apply(console, args);
+        };
+
+        function clearCache() {
+            if ('caches' in window) {
+                caches.keys().then(names => {
+                    names.forEach(name => caches.delete(name));
+                });
+            }
+            localStorage.clear();
+            sessionStorage.clear();
+            alert('Cache cleared! Now refresh the page.');
+        }
+
+        function checkConsole() {
+            alert('Press F12 to open Developer Tools and check the Console tab for errors.');
+        }
+
+        // Test fetch to main app
+        fetch('http://localhost:5173/')
+            .then(response => {
+                if (response.ok) {
+                    console.log('✅ Server is responding correctly');
+                    consoleDiv.innerHTML += `<div class="log">[SUCCESS] Server is responding at http://localhost:5173/</div>`;
+                } else {
+                    console.error('❌ Server returned error:', response.status);
+                }
+            })
+            .catch(error => {
+                console.error('❌ Cannot connect to server:', error);
+            });
+
+        // Auto-redirect after 3 seconds
+        setTimeout(() => {
+            const redirect = confirm('Server is running! Click OK to open the main application.');
+            if (redirect) {
+                window.location.href = 'http://localhost:5173/';
+            }
+        }, 3000);
+    </script>
+</body>
+
+</html>
