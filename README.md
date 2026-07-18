@@ -88,3 +88,10 @@ rm -rf node_modules package-lock.json && npm install
 ```
 After executing either solution, run `npm run dev` again to start the website.
 
+run code in terminal
+
+npm install 
+npm run dev
+
+username : admin
+password : traffic2026
